@@ -19,8 +19,7 @@ services:
 
     volumes:
       - modelcrawl_data:/app/data
-      # /nas/models is provided by a PVE mp0 bind mount from the host-side NFS mount
-      - nas_models:/nas/models
+      - /nas/models:/nas/models
 
 networks:
   default:
@@ -28,4 +27,3 @@ networks:
 
 volumes:
   modelcrawl_data:
-  nas_models:
