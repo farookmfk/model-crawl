@@ -1,0 +1,36 @@
+services:
+  modelcrawl:
+    build: .
+    image: modelcrawl:latest
+    container_name: modelcrawl
+    restart: unless-stopped
+
+    ports:
+      - "8765:8765"
+
+    environment:
+      MODEL_CRAWL_HOST: "0.0.0.0"
+      MODEL_CRAWL_PORT: "8765"
+      MODEL_CRAWL_NO_BROWSER: "1"
+      # Comma-separated extra hostnames the app will accept (add your ProxMox VM IP/hostname)
+      MODEL_CRAWL_ALLOWED_HOSTS: "${ALLOWED_HOSTS:-}"
+      # HuggingFace token (optional — set in .env)
+      HF_TOKEN: "${HF_TOKEN:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      BRAVE_API_KEY: "${BRAVE_API_KEY:-}"
+
+    volumes:
+      # Persistent app config and job state
+      - modelcrawl_data:/app/data
+      # Synology NAS share — mounted on the host at NAS_MOUNT_PATH (see .env)
+      - "${NAS_MOUNT_PATH:-/mnt/syn/models}:/nas/models"
+
+    # Keep data dir and download dir configurable via POST /api/config in the UI
+    # Default download_dir will be set to /nas/models by the init script below
+
+networks:
+  default:
+    name: modelcrawl_net
+
+volumes:
+  modelcrawl_data:
