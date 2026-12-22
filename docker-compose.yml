@@ -19,8 +19,8 @@ services:
 
     volumes:
       - modelcrawl_data:/app/data
-      # Docker mounts NFS directly — bypasses LXC unprivileged restriction
-      - syn_models:/nas/models
+      # /nas/models is provided by a PVE mp0 bind mount from the host-side NFS mount
+      - nas_models:/nas/models
 
 networks:
   default:
@@ -28,9 +28,4 @@ networks:
 
 volumes:
   modelcrawl_data:
-  syn_models:
-    driver: local
-    driver_opts:
-      type: nfs
-      o: "addr=192.168.1.2,nfsvers=4.1,rsize=131072,wsize=131072,hard,intr"
-      device: ":/volume1/models"
+  nas_models:
